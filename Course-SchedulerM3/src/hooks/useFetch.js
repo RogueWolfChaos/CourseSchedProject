@@ -6,7 +6,14 @@ function useFetch(url) {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        fetch(url)
+        const token = localStorage.getItem('accessToken');
+
+        fetch(url, {
+            headers: {
+                'Content-Type': 'application/json',
+                ...(token ? { Authorization: `Bearer ${token}` } : {})
+            }
+        })
             .then(resp => {
                 if (!resp.ok) {
                     throw new Error(`HTTP error: ${resp.status}`);
@@ -27,4 +34,4 @@ function useFetch(url) {
     return { data, isPending, error };
 }
 
-export default useFetch;
+export default
