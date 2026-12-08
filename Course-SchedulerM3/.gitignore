@@ -10,4 +10,4 @@
 /dataSources.local.xml
 # other ignored folders
 /node_modules
-/package-lock.json
+/dist/
