@@ -1,6 +1,5 @@
-
 // Create and export the mysql2/promise connection pool
-// Database credentials are loaded from server/.env
+// Database credentials are loaded from auth-server/.env
 
 require('dotenv').config()
 const mysql = require('mysql2/promise')

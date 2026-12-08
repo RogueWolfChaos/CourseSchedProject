@@ -1,40 +1,64 @@
-1. Install Dependencies
+# Aurora CS Course Scheduler - Milestone 3
 
-In the Course-SchedulerM2 folder:
+## 1. Install Dependencies
 
-npm install
-cd server
-npm install
+Run `npm install` in each of the following folders:
 
-2. Start the Application
+- Course-SchedulerM3
+- server
+- auth-server
 
-In the server folder:
+## 2. Environment Setup
 
-npm run dev
+Configure the backend .env files using the provided .env.example files
+and database credentials. Both servers must use the same
+ACCESS_TOKEN_SECRET.
 
-In a second terminal, from the main Course-SchedulerM2 folder:
+Frontend .env:
 
-npm run dev
+VITE_API_BASE_URL=http://localhost:3002
+VITE_AUTH_URL=http://localhost:3001
+
+## 3. Database Setup
+
+Add the password_hash column to the users table if needed:
+
+```sql
+ALTER TABLE users ADD COLUMN password_hash VARCHAR(60) NOT NULL AFTER username;
+```
+
+Run `npm run seed` in the auth-server folder to create test accounts.
+Only run this when initializing the database, as it replaces existing users.
+
+## 4. Start the Application
+
+Run `npm run dev` in three separate terminals:
+
+- auth-server
+- server
+- Course-SchedulerM3
 
 Open http://localhost:5173 in your browser.
 
-Using the Application
+## Using the Application
 
-View courses, prerequisites, and completion status.
+- Register, log in, and log out.
+- Complete courses and unlock prerequisites.
+- Save individual course progress.
+- Filter courses and track completion progress.
 
-Complete available courses to unlock additional courses.
+## Test Accounts
 
-Uncheck prerequisites to automatically uncheck dependent courses.
+student1, student2, student3
 
-Save completed courses to MySQL.
+Password: password123
 
-Filter courses and track completion progress.
+## API Testing
 
-API Testing
+Use server/requests.http to test API endpoints and authentication.
+Run the login request before testing protected routes.
 
-Use server/requests.http to test API endpoints and error handling.
-
-Contributors
+## Contributors
 
 Lucas Allway
 

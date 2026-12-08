@@ -34,4 +34,4 @@ function useFetch(url) {
     return { data, isPending, error };
 }
 
-export default
+export default useFetch;
