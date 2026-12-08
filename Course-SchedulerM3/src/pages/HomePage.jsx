@@ -81,11 +81,17 @@ function HomePage() {
         setMessage(null);
 
         try {
+            const token = localStorage.getItem('accessToken');
+
             const resp = await fetch(`${BASE_URL}/api/completions`, {
                 method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}`
+                },
                 body: JSON.stringify(completed)
             });
+
             const body = await resp.json().catch(() => null);
 
             if (!resp.ok) {
@@ -125,7 +131,6 @@ function HomePage() {
     const lockedCount = courses.filter(course =>
         !completed.includes(course.id) && !isAvailable(course)
     ).length;
-
 
     return (
         <div className="container mt-4">
@@ -168,7 +173,7 @@ function HomePage() {
             <button
                 className="btn btn-success mb-3"
                 onClick={handleSave}
-                disabled={saving || isPending || completionsPending}
+                disabled={saving || isPending || completionsPending || !!error || !!completionsError}
             >
                 {saving ? 'Saving...' : 'Save Completed Courses'}
             </button>
