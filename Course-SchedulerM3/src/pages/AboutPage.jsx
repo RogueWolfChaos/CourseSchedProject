@@ -1,4 +1,3 @@
-
 function AboutPage() {
     const currentDate = new Date().toLocaleDateString();
 
@@ -18,7 +17,9 @@ function AboutPage() {
                                 Aurora CS Course Scheduler helps students
                                 track completed computer science courses
                                 and determine which courses are available
-                                based on prerequisites.
+                                based on prerequisites. Students can register
+                                and log in to manage and save their own
+                                individual course progress.
                             </p>
 
                             <hr />
@@ -28,7 +29,7 @@ function AboutPage() {
                             </p>
 
                             <p>
-                                <strong>Version:</strong> 2.0.0
+                                <strong>Version:</strong> 3.0.0
                             </p>
 
                             <p>
