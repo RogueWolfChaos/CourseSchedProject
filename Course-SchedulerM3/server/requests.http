@@ -1,3 +1,4 @@
+# Milestone 3 - Authentication and API Tests
 
 @baseUrl = http://localhost:3002/api
 @authUrl = http://localhost:3001
@@ -24,9 +25,6 @@ Content-Type: application/json
     client.global.set("accessToken", response.body.accessToken);
 %}
 
-
-## PUBLIC COURSE ROUTES
-
 ### GET all courses without token - 200
 GET {{baseUrl}}/courses
 
@@ -35,9 +33,6 @@ GET {{baseUrl}}/courses/10
 
 ### GET nonexistent course - 404
 GET {{baseUrl}}/courses/9999
-
-
-## PROTECTED COURSE ROUTES
 
 ### POST new course without token - 401
 POST {{baseUrl}}/courses
@@ -52,7 +47,6 @@ Content-Type: application/json
 }
 
 ### POST new course with token - 201
-# @name createCourse
 POST {{baseUrl}}/courses
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
@@ -64,6 +58,10 @@ Authorization: Bearer {{accessToken}}
   "description": "Test course",
   "prerequisites": [5, 9]
 }
+
+> {%
+    client.global.set("createdCourseId", response.body.id);
+%}
 
 ### POST invalid course - 400 (missing title)
 POST {{baseUrl}}/courses
@@ -78,7 +76,7 @@ Authorization: Bearer {{accessToken}}
 }
 
 ### PUT course without token - 401
-PUT {{baseUrl}}/courses/{{createCourse.response.body.$.id}}
+PUT {{baseUrl}}/courses/{{createdCourseId}}
 Content-Type: application/json
 
 {
@@ -90,7 +88,7 @@ Content-Type: application/json
 }
 
 ### PUT course with token - 200
-PUT {{baseUrl}}/courses/{{createCourse.response.body.$.id}}
+PUT {{baseUrl}}/courses/{{createdCourseId}}
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
@@ -103,7 +101,7 @@ Authorization: Bearer {{accessToken}}
 }
 
 ### PUT invalid course - 400 (missing number)
-PUT {{baseUrl}}/courses/{{createCourse.response.body.$.id}}
+PUT {{baseUrl}}/courses/{{createdCourseId}}
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
@@ -127,18 +125,15 @@ Authorization: Bearer {{accessToken}}
 }
 
 ### DELETE course without token - 401
-DELETE {{baseUrl}}/courses/{{createCourse.response.body.$.id}}
+DELETE {{baseUrl}}/courses/{{createdCourseId}}
 
 ### DELETE course with token - 200
-DELETE {{baseUrl}}/courses/{{createCourse.response.body.$.id}}
+DELETE {{baseUrl}}/courses/{{createdCourseId}}
 Authorization: Bearer {{accessToken}}
 
 ### DELETE nonexistent course - 404
 DELETE {{baseUrl}}/courses/9999
 Authorization: Bearer {{accessToken}}
-
-
-## PROTECTED COMPLETION ROUTES
 
 ### GET completions without token - 401
 GET {{baseUrl}}/completions
@@ -187,9 +182,6 @@ Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
 [1, 3]
-
-
-### ADDITIONAL AUTHENTICATION TESTS
 
 ### GET completions with invalid token - 403
 GET {{baseUrl}}/completions
