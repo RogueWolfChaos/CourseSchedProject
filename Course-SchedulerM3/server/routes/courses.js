@@ -2,6 +2,7 @@ const express = require('express')
 const pool = require('../util/database')
 const { getCoursesWithPrereqs } = require('../util/courseData')
 const validateCourse = require('../util/validateCourse')
+const authenticateToken = require('../util/authenticateToken')
 
 const router = express.Router()
 const cleanPrereqs = body => [...new Set((body.prerequisites || []).map(Number))]
@@ -42,7 +43,7 @@ router.get('/courses/:id', async (req, res) => {
 })
 
 // post course to api
-router.post('/courses', async (req, res) => {
+router.post('/courses', authenticateToken, async (req, res) => {
     const error = validateCourse(req.body)
     if (error) return res.status(400).json({ error })
 
@@ -73,7 +74,7 @@ router.post('/courses', async (req, res) => {
 })
 
 // Put specific course api
-router.put('/courses/:id', async (req, res) => {
+router.put('/courses/:id', authenticateToken, async (req, res) => {
     const id = Number(req.params.id)
     if (!Number.isInteger(id)) {
         return res.status(404).json({ error: 'Course not found' })
@@ -119,7 +120,7 @@ router.put('/courses/:id', async (req, res) => {
 })
 
 // Del specific course from api
-router.delete('/courses/:id', async (req, res) => {
+router.delete('/courses/:id', authenticateToken, async (req, res) => {
     const id = Number(req.params.id)
     if (!Number.isInteger(id)) {
         return res.status(404).json({ error: 'Course not found' })
